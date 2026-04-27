@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<!-- Gramiyaa_WH v8 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#154734" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gramiyaa WH" />
+  <title>Gramiyaa_WH</title>
+  <link rel="manifest" href="manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700;800&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --green-dark: #154734;
+      --green-mid: #1d6347;
+      --green-light: #27865f;
+      --green-pale: #e8f5ee;
+      --gold: #c9a84c;
+      --gold-light: #f0d080;
+      --white: #ffffff;
+      --gray-100: #f5f5f0;
+      --gray-200: #e8e8e0;
+      --gray-400: #aaa;
+      --gray-600: #666;
+      --danger: #c0392b;
+      --radius: 14px;
+      --shadow: 0 4px 24px rgba(21,71,52,0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--green-dark);
+      min-height: 100vh;
+      color: var(--white);
+      overscroll-behavior: none;
+    }
+
+    /* ── APP SHELL ── */
+    #app { min-height: 100vh; display: flex; flex-direction: column; }
+
+    .app-header {
+      background: rgba(21,71,52,0.95);
+      backdrop-filter: blur(10px);
+      padding: 16px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .app-logo {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+      color: var(--gold);
+    }
+    .app-logo span { color: var(--white); }
+
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .user-avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      object-fit: cover;
+    }
+    .user-initial {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--green-dark);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9rem;
+    }
+
+    /* ── SCREENS ── */
+    .screen { display: none; flex: 1; flex-direction: column; animation: fadeIn .25s ease; }
+    .screen.active { display: flex !important; }
+    .screen:not(.active) { display: none !important; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .screen-body {
+      flex: 1;
+      padding: 24px 20px;
+      overflow-y: auto;
+    }
+
+    /* ── LOGIN ── */
+    #screen-login {
+      background: linear-gradient(160deg, var(--green-dark) 0%, #0f3326 100%);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 24px;
+    }
+
+    .login-logo-wrap {
+      margin-bottom: 32px;
+    }
+    .login-icon {
+      width: 80px; height: 80px;
+      background: var(--gold);
+      border-radius: 22px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 2.5rem;
+    }
+    .login-title {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 800;
+      font-size: 2rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+    .login-sub {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+      margin-top: 6px;
+    }
+
+    .btn-google {
+      background: var(--white);
+      color: #333;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex; align-items: center; gap: 12px;
+      cursor: pointer;
+      margin: 32px auto 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn-google:active { transform: scale(0.97); }
+    .btn-google img { width: 22px; }
+
+    /* ── LOCATION SCREEN ── */
+    .screen-title {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    .screen-subtitle {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 24px;
+    }
+
+    .location-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .location-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      color: var(--white);
+      font-size: 1.05rem;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background .15s, border-color .15s, transform .1s;
+    }
+    .location-btn:active { transform: scale(0.98); background: rgba(201,168,76,0.15); border-color: var(--gold); }
+    .location-btn .loc-icon { font-size: 1.4rem; }
+    .location-btn .loc-arrow { opacity: 0.4; font-size: 1.1rem; }
+
+    /* ── ACTION SCREEN ── */
+    .breadcrumb {
+      font-size: 0.8rem;
+      color: var(--gold);
+      opacity: 0.7;
+      margin-bottom: 4px;
+    }
+
+    .action-grid { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+
+    .action-card {
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      cursor: pointer;
+      border: none;
+      text-align: left;
+      transition: transform .15s, box-shadow .15s;
+      position: relative;
+      overflow: hidden;
+    }
+    .action-card:active { transform: scale(0.97); }
+
+    .action-card.inbound { background: linear-gradient(135deg, #1a6b4a, #22915f); }
+    .action-card.outbound { background: linear-gradient(135deg, #1e5a8a, #2878b5); }
+    .action-card.returns { background: linear-gradient(135deg, #7a3a10, #b85820); }
+
+    .action-card-icon { font-size: 2.2rem; margin-bottom: 10px; }
+    .action-card-title {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--white);
+    }
+    .action-card-desc { font-size: 0.82rem; color: rgba(255,255,255,0.7); margin-top: 4px; }
+
+    /* ── FORM SCREEN ── */
+    .back-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50px;
+      color: var(--white);
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .form-section {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .form-section-title {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 5px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .field label .req { color: var(--gold); margin-left: 2px; }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px;
+      color: var(--white);
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-family: 'Source Sans 3', sans-serif;
+      outline: none;
+      transition: border-color .2s;
+      -webkit-appearance: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--gold); }
+    .field input[readonly] { opacity: 0.65; cursor: default; }
+    .field select option { background: #1a4030; color: var(--white); }
+
+    .field input[type="file"] {
+      padding: 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .file-hint { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-top: 4px; }
+
+    /* ── PRODUCT TABS ── */
+    .tab-bar {
+      display: flex;
+      background: rgba(0,0,0,0.2);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 9px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+    .tab-btn.active {
+      background: var(--gold);
+      color: var(--green-dark);
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* ── PRODUCT ROWS ── */
+    .product-row {
+      background: rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .product-row-num {
+      font-size: 0.7rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .remove-row-btn {
+      position: absolute;
+      top: 10px; right: 10px;
+      background: rgba(192,57,43,0.3);
+      border: none;
+      border-radius: 6px;
+      color: #ff8a7a;
+      width: 26px; height: 26px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .add-row-btn {
+      width: 100%;
+      background: rgba(201,168,76,0.12);
+      border: 1px dashed rgba(201,168,76,0.4);
+      border-radius: 10px;
+      color: var(--gold-light);
+      padding: 11px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin-top: 4px;
+      font-family: 'Source Sans 3', sans-serif;
+    }
+    .add-row-btn:active { background: rgba(201,168,76,0.22); }
+
+    /* ── SUBMIT ── */
+    .submit-btn {
+      width: 100%;
+      background: var(--gold);
+      color: var(--green-dark);
+      border: none;
+      border-radius: 50px;
+      padding: 16px;
+      font-size: 1.05rem;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+    }
+    .submit-btn:active { transform: scale(0.98); }
+    .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed;
+      bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1e3a2e;
+      border: 1px solid var(--gold);
+      color: var(--white);
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      z-index: 9999;
+      transition: transform .3s ease;
+      max-width: 90vw;
+      text-align: center;
+      white-space: nowrap;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+    #toast.error { border-color: var(--danger); background: #3a1e1e; }
+
+    /* ── LOADER ── */
+    #loader {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(21,71,52,0.85);
+      z-index: 9998;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    #loader.show { display: flex; }
+    .loader-spinner {
+      width: 44px; height: 44px;
+      border: 4px solid rgba(255,255,255,0.2);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader-text { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+
+    /* ── SUCCESS ── */
+    #screen-success .screen-body {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      gap: 16px;
+    }
+    .success-icon { font-size: 5rem; }
+    .success-title {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--gold-light);
+    }
+    .success-sub { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+
+    /* qty validation */
+    .qty-error { color: #ff6b6b; font-size: 0.75rem; margin-top: 5px; display: none; }
+    .qty-error.visible { display: block; }
+    .qty-invalid { border-color: #ff6b6b !important; background: rgba(255,107,107,0.08) !important; }
+
+    /* ── ACTION CARD 2-BUTTON LAYOUT ── */
+    .action-card { cursor:default !important; padding:16px 16px 12px !important; }
+    .action-card-top { display:flex;align-items:center;gap:12px;margin-bottom:12px; }
+    .action-card-btns { display:flex;gap:8px; }
+    .ac-btn { flex:1;border:none;border-radius:10px;padding:10px 8px;font-size:.82rem;font-weight:600;font-family:'Raleway',sans-serif;cursor:pointer;transition:opacity .15s,transform .1s; }
+    .ac-btn:active { transform:scale(0.97);opacity:.85; }
+    .ac-btn-primary { background:rgba(255,255,255,0.18);color:var(--white); }
+    .ac-btn-secondary { background:rgba(0,0,0,0.25);color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.15) !important; }
+
+    /* ── ENTRIES LIST ── */
+    .entry-card { background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px; }
+    .entry-card-header { display:flex;justify-content:space-between;align-items:center;margin-bottom:8px; }
+    .entry-card-date { font-family:'Raleway',sans-serif;font-weight:700;font-size:.85rem;color:var(--gold-light); }
+    .entry-card-ref { font-size:.72rem;background:rgba(201,168,76,0.15);color:var(--gold);padding:3px 10px;border-radius:20px;white-space:nowrap; }
+    .entry-meta-row { display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px; }
+    .entry-meta-tag { font-size:.72rem;background:rgba(255,255,255,0.07);border-radius:6px;padding:3px 8px;color:rgba(255,255,255,0.6); }
+    .entry-card-actions { display:flex;gap:8px;margin-top:10px; }
+    .entry-edit-btn { flex:1;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);border-radius:8px;color:var(--gold-light);padding:9px;font-size:.82rem;font-weight:600;cursor:pointer;font-family:'Raleway',sans-serif; }
+    .entry-edit-btn:active { background:rgba(201,168,76,0.28); }
+    .entry-prods-toggle { width:100%;background:transparent;border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:rgba(255,255,255,0.45);padding:7px;font-size:.75rem;cursor:pointer;font-family:'Source Sans 3',sans-serif; }
+    .entry-prods { display:none;margin-top:8px; }
+    .entry-prods.open { display:block; }
+    .entry-prod-row { padding:6px 0;border-top:1px solid rgba(255,255,255,0.06);font-size:.78rem; }
+    .entry-prod-name { color:var(--white);font-weight:600;margin-bottom:4px; }
+    .entry-prod-detail { color:rgba(255,255,255,0.5);margin-right:10px; }
+    .entries-count { font-size:.78rem;color:rgba(255,255,255,0.35);margin-bottom:12px; }
+
+    /* ── IMAGE PICKER ── */
+    #picker-sheet{display:none;position:fixed;inset:0;z-index:10000}
+    #picker-sheet.show{display:block}
+    .picker-backdrop{position:absolute;inset:0;background:rgba(0,0,0,0.55)}
+    .picker-panel{position:absolute;bottom:0;left:0;right:0;background:#1a3d2b;border-radius:22px 22px 0 0;padding:12px 20px 40px;animation:slideUp .22s ease}
+    @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+    .picker-handle{width:40px;height:4px;background:rgba(255,255,255,.2);border-radius:4px;margin:0 auto 18px}
+    .picker-title{font-family:'Raleway',sans-serif;font-weight:700;font-size:.9rem;color:var(--gold-light);margin-bottom:16px;text-align:center}
+    .picker-btn{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;color:var(--white);padding:16px 20px;font-size:1rem;font-family:'Source Sans 3',sans-serif;text-align:left;display:flex;align-items:center;gap:14px;cursor:pointer;margin-bottom:10px;transition:background .15s}
+    .picker-btn:active{background:rgba(201,168,76,.18)}
+    .picker-btn-icon{font-size:1.5rem}
+    .picker-cancel{width:100%;background:transparent;border:1px solid rgba(255,255,255,.15);border-radius:14px;color:rgba(255,255,255,.5);padding:14px;font-size:.95rem;cursor:pointer;margin-top:6px}
+    .file-trigger{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color .2s}
+    .file-trigger:active{background:rgba(201,168,76,.1)}
+    .file-trigger-icon{font-size:1.3rem}
+    .file-trigger-label{flex:1;font-size:.92rem;color:rgba(255,255,255,.6)}
+    .file-trigger.chosen .file-trigger-label{color:#7dffb3}
+    .file-trigger.chosen{border-color:rgba(125,255,179,.35)}
+    .file-trigger-arrow{opacity:.35;font-size:.9rem}
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader"><div class="loader-spinner"></div><div class="loader-text" id="loader-text">Processing…</div></div>
+<!-- TOAST -->
+<div id="toast"></div>
+
+<div id="app">
+  <!-- HEADER (hidden on login) -->
+  <header class="app-header" id="app-header" style="display:none">
+    <div class="app-logo">Gramiyaa<span>_WH</span></div>
+    <div class="user-badge" id="user-badge" onclick="handleLogout()"></div>
+  </header>
+
+  <!-- SCREEN: LOGIN -->
+  <div id="screen-login" class="screen active">
+    <div class="login-logo-wrap">
+      <div class="login-icon">🌾</div>
+      <div class="login-title">GRAMIYAA_WH</div>
+      <div class="login-sub">Warehouse Management Portal</div>
+    </div>
+    <button class="btn-google" onclick="signInWithGoogle()">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" />
+      Sign in with Google
+    </button>
+  </div>
+
+  <!-- SCREEN: LOCATIONS -->
+  <div id="screen-locations" class="screen">
+    <div class="screen-body">
+      <div class="screen-title">Select Location</div>
+      <div class="screen-subtitle">Choose your warehouse location</div>
+      <div class="location-list" id="location-list"></div>
+    </div>
+  </div>
+
+  <!-- SCREEN: ACTIONS -->
+  <div id="screen-actions" class="screen">
+    <div class="screen-body">
+      <div class="breadcrumb" id="actions-breadcrumb"></div>
+      <div class="screen-title">Select Action</div>
+      <div class="screen-subtitle">What would you like to record?</div>
+      <div class="action-grid">
+        <button class="action-card inbound" onclick="openForm('Inbound')">
+          <div class="action-card-icon">📥</div>
+          <div class="action-card-title">INBOUND</div>
+          <div class="action-card-desc">Record incoming stock & transfers</div>
+        </button>
+        <button class="action-card outbound" onclick="openForm('Outbound')">
+          <div class="action-card-icon">📤</div>
+          <div class="action-card-title">OUTBOUND</div>
+          <div class="action-card-desc">Record dispatched orders</div>
+        </button>
+        <button class="action-card returns" onclick="openForm('Returns')">
+          <div class="action-card-icon">🔄</div>
+          <div class="action-card-title">RETURNS</div>
+          <div class="action-card-desc">Record returned goods</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN: FORM -->
+  <div id="screen-form" class="screen">
+    <div class="screen-body">
+      <button class="back-btn" onclick="goBack('actions')">← Back</button>
+      <div class="breadcrumb" id="form-breadcrumb"></div>
+      <div id="form-container"></div>
+    </div>
+  </div>
+
+  <!-- SCREEN: ENTRIES -->
+  <div id="screen-entries" class="screen">
+    <div class="screen-body">
+      <button class="back-btn" onclick="showScreen('actions')">← Back</button>
+      <div class="breadcrumb" id="entries-breadcrumb"></div>
+      <div class="screen-title" id="entries-title">This Month's Entries</div>
+
+      <!-- Channel filter for Outbound & Returns -->
+      <div id="channel-filter-wrap" style="display:none;margin-bottom:16px">
+        <div class="field" style="margin-bottom:0">
+          <label>Filter by Channel</label>
+          <div style="display:flex;gap:8px">
+            <select id="channel-filter-select" style="flex:1;background:rgba(0,0,0,0.25);border:1px solid rgba(255,255,255,0.18);border-radius:10px;color:#fff;padding:11px 14px;font-size:.95rem;-webkit-appearance:none">
+              <option value="">All Channels</option>
+            </select>
+            <button class="ac-btn ac-btn-primary" style="flex-shrink:0;padding:0 18px" onclick="applyChannelFilter()">Go</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="entries-loading" style="text-align:center;padding:40px;color:rgba(255,255,255,0.4)">
+        <div class="loader-spinner" style="margin:0 auto 12px"></div>Loading entries…
+      </div>
+      <div id="entries-list"></div>
+      <div id="entries-empty" style="display:none;text-align:center;padding:48px 20px">
+        <div style="font-size:3rem;margin-bottom:12px">📭</div>
+        <div style="color:rgba(255,255,255,0.45);font-size:.9rem">No entries found for this month</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT MODAL (full-screen overlay) -->
+  <div id="edit-modal" style="display:none;position:fixed;inset:0;z-index:9000;background:var(--green-dark);overflow-y:auto">
+    <div style="padding:20px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+        <button class="back-btn" style="margin-bottom:0" onclick="closeEditModal()">← Cancel</button>
+        <div style="font-family:'Raleway',sans-serif;font-weight:700;color:var(--gold-light)" id="edit-modal-title">Edit Entry</div>
+      </div>
+      <div id="edit-form-container"></div>
+      <button class="submit-btn" id="edit-save-btn" style="margin-top:8px">Save Changes</button>
+      <div style="height:40px"></div>
+    </div>
+  </div>
+
+  <!-- SCREEN: SUCCESS -->
+  <div id="screen-success" class="screen">
+    <div class="screen-body">
+      <div class="success-icon">✅</div>
+      <div class="success-title">Submitted!</div>
+      <div class="success-sub" id="success-msg">Your entry has been saved successfully.</div>
+      <button class="submit-btn" style="margin-top:24px" onclick="goBack('locations')">New Entry</button>
+    </div>
+  </div>
+</div>
+
+<!-- PICKER -->
+<div id="picker-sheet">
+  <div class="picker-backdrop" onclick="closePicker()"></div>
+  <div class="picker-panel">
+    <div class="picker-handle"></div>
+    <div class="picker-title">Select Image</div>
+    <button class="picker-btn" onclick="pickerChoose('camera')"><span class="picker-btn-icon">📷</span><div><div style="font-weight:600">Take Photo</div><div style="font-size:.78rem;opacity:.55;margin-top:2px">Open camera</div></div></button>
+    <button class="picker-btn" onclick="pickerChoose('gallery')"><span class="picker-btn-icon">🖼️</span><div><div style="font-weight:600">Choose from Gallery</div><div style="font-size:.78rem;opacity:.55;margin-top:2px">Browse your photos</div></div></button>
+    <button class="picker-cancel" onclick="closePicker()">Cancel</button>
+  </div>
+</div>
+<input type="file" id="__camera-input"  accept="image/*" capture="environment" style="display:none"/>
+<input type="file" id="__gallery-input" accept="image/*" style="display:none"/>
+<!-- Google API scripts -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// CONFIG — Replace with your own values
+// ═══════════════════════════════════════════════════════
+
+const CONFIG = {
+  CLIENT_ID: '405286343472-594227o3ave8u0mhd2k3i69l4ldt151t.apps.googleusercontent.com',
+  SCOPES: 'https://www.googleapis.com/auth/drive https://www.googleapis.com/auth/spreadsheets openid email profile',
+
+  // Google Sheets
+  SHEET_ID: '156_X_GlXs9lZOUF6nTMcincGL1mp98bY_Zb_oK32DMg',
+  FG_SHEET_GID: '0',
+  PM_SHEET_GID: '445834386',
+
+  // Drive folders
+  DRIVE_INBOUND_FOLDER: '1NL6i66Ath4zWxWDxoyWijC-IB2D9Qe4u',
+  DRIVE_OUTBOUND_FOLDER: '1IjrE5JZp2KJLqZFkuPTe_y2CBEwRsoaN',
+  DRIVE_RETURNS_FOLDER: '1UULjIV_SBCrpILPYeNvLHJhdFc56kkXm',
+};
+
+
+// ═══════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════
+let state = {
+  user: null,
+  accessToken: null,
+  location: null,
+  action: null,
+  fgProducts: [],
+  pmProducts: [],
+};
+
+// ═══════════════════════════════════════════════════════
+// LOCATIONS
+// ═══════════════════════════════════════════════════════
+const LOCATIONS = [
+  { name: 'Bangalore', icon: '🏙️' },
+  { name: 'Mumbai', icon: '🌆' },
+  { name: 'Hyderabad', icon: '🏰' },
+  { name: 'Chennai', icon: '⛪' },
+  { name: 'Pune', icon: '🌿' },
+  { name: 'Delhi', icon: '🕌' },
+  { name: 'Kolkata', icon: '🌉' },
+  { name: 'Factory', icon: '🏭' },
+  { name: 'Trichy store', icon: '🏪' },
+];
+
+// ═══════════════════════════════════════════════════════
+// UTILITIES
+// ═══════════════════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('screen-' + id);
+  el.classList.add('active');
+  const header = document.getElementById('app-header');
+  header.style.display = (id === 'login') ? 'none' : 'flex';
+}
+
+function showLoader(msg = 'Processing…') {
+  document.getElementById('loader-text').textContent = msg;
+  document.getElementById('loader').classList.add('show');
+}
+function hideLoader() { document.getElementById('loader').classList.remove('show'); }
+
+function showToast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = isError ? 'error show' : 'show';
+  setTimeout(() => t.className = isError ? 'error' : '', 3000);
+}
+
+function todayStr() {
+  return new Date().toISOString().split('T')[0];
+}
+
+function goBack(to) {
+  if (to === 'locations') { Object.keys(FILE_CACHE).forEach(k=>delete FILE_CACHE[k]); showScreen('locations'); }
+  else if (to === 'actions') showScreen('actions');
+}
+
+// ═══════════════════════════════════════════════════════
+// SESSION PERSISTENCE — 30-day login memory
+// ═══════════════════════════════════════════════════════
+const SESSION_KEY  = 'gramiyaa_wh_v1';
+const SESSION_DAYS = 30;
+
+function saveSession(user) {
+  try { localStorage.setItem(SESSION_KEY, JSON.stringify({ user, savedAt: Date.now() })); } catch(e){}
+}
+function loadSession() {
+  try {
+    const raw = localStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const p = JSON.parse(raw);
+    if (Date.now() - p.savedAt > SESSION_DAYS * 864e5) { localStorage.removeItem(SESSION_KEY); return null; }
+    return p.user;
+  } catch(e) { return null; }
+}
+function clearSession() {
+  try { localStorage.removeItem(SESSION_KEY); } catch(e){}
+}
+
+// ═══════════════════════════════════════════════════════
+// GOOGLE SIGN-IN — redirect flow (works on all mobile browsers)
+// ═══════════════════════════════════════════════════════
+function signInWithGoogle() {
+  const params = new URLSearchParams({
+    client_id:              CONFIG.CLIENT_ID,
+    redirect_uri:           window.location.origin + window.location.pathname,
+    response_type:          'token',
+    scope:                  CONFIG.SCOPES,
+    include_granted_scopes: 'true',
+    state:                  'signin',
+  });
+  window.location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + params.toString();
+}
+
+function handleOAuthRedirect() {
+  const hash = window.location.hash.substring(1);
+  if (!hash) return null;
+  const params = new URLSearchParams(hash);
+  const token  = params.get('access_token');
+  const st     = params.get('state');
+  if (!token || st !== 'signin') return null;
+  history.replaceState(null, '', window.location.pathname);
+  return token;
+}
+
+async function fetchUserInfo(token) {
+  showLoader('Signing you in…');
+  try {
+    const r = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+      headers: { Authorization: 'Bearer ' + token }
+    });
+    if (!r.ok) throw new Error('userinfo ' + r.status);
+    const data = await r.json();
+    state.user        = { email: data.email, name: data.name, picture: data.picture };
+    state.accessToken = token;
+    saveSession(state.user);
+    renderUserBadge();
+    await fetchProductLists();
+    renderLocationList();
+    showScreen('locations');
+  } catch (e) {
+    clearSession();
+    showToast('Sign-in failed: ' + e.message, true);
+    showScreen('login');
+  } finally {
+    hideLoader();
+  }
+}
+
+// Silent token refresh via hidden iframe — used for 30-day session resume
+function silentTokenRefresh(savedUser) {
+  return new Promise((resolve) => {
+    const params = new URLSearchParams({
+      client_id:    CONFIG.CLIENT_ID,
+      redirect_uri: window.location.origin + window.location.pathname,
+      response_type:'token',
+      scope:        CONFIG.SCOPES,
+      prompt:       'none',
+      login_hint:   savedUser.email,
+      state:        'silent',
+    });
+    const iframe = document.createElement('iframe');
+    iframe.style.cssText = 'display:none;width:0;height:0;position:absolute';
+    iframe.src = 'https://accounts.google.com/o/oauth2/v2/auth?' + params.toString();
+    let done = false;
+    const finish = (t) => { if (done) return; done = true; document.body.removeChild(iframe); resolve(t); };
+    iframe.onload = () => {
+      try {
+        const h = new URLSearchParams(iframe.contentWindow.location.hash.substring(1));
+        finish(h.get('access_token') || null);
+      } catch(e) { finish(null); }
+    };
+    setTimeout(() => finish(null), 8000);
+    document.body.appendChild(iframe);
+  });
+}
+
+function handleLogout() {
+  if (!confirm('Sign out?')) return;
+  clearSession();
+  state = { user: null, accessToken: null, location: null, action: null, fgProducts: [], pmProducts: [] };
+  showScreen('login');
+}
+
+function renderUserBadge() {
+  const b = document.getElementById('user-badge');
+  if (state.user.picture) {
+    b.innerHTML = `<img class="user-avatar" src="${state.user.picture}" />`;
+  } else {
+    b.innerHTML = `<div class="user-initial">${state.user.name[0]}</div>`;
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// PRODUCT LISTS FROM SHEETS
+// ═══════════════════════════════════════════════════════
+async function fetchProductLists() {
+  try {
+    const [fg, pm] = await Promise.all([
+      fetchSheetValues(CONFIG.SHEET_ID, 'Products'),
+      fetchSheetValues(CONFIG.SHEET_ID, 'Packing material'),
+    ]);
+    state.fgProducts = (fg || []).flat().filter(Boolean);
+    state.pmProducts = (pm || []).flat().filter(Boolean);
+  } catch (e) {
+    console.warn('Could not load product lists:', e);
+  }
+}
+
+async function fetchSheetValues(sheetId, tabName) {
+  const url = `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${encodeURIComponent(tabName)}`;
+  const r = await fetch(url, { headers: { Authorization: 'Bearer ' + state.accessToken } });
+  const data = await r.json();
+  return data.values || [];
+}
+
+// ═══════════════════════════════════════════════════════
+// LOCATION LIST
+// ═══════════════════════════════════════════════════════
+function renderLocationList() {
+  const list = document.getElementById('location-list');
+  list.innerHTML = LOCATIONS.map(loc => `
+    <button class="location-btn" onclick="selectLocation('${loc.name}')">
+      <span class="loc-icon">${loc.icon}</span>
+      <span style="flex:1;padding:0 12px">${loc.name}</span>
+      <span class="loc-arrow">›</span>
+    </button>
+  `).join('');
+}
+
+function selectLocation(name) {
+  state.location = name;
+  document.getElementById('actions-breadcrumb').textContent = '📍 ' + name;
+  showScreen('actions');
+}
+
+// ═══════════════════════════════════════════════════════
+// OPEN FORM
+// ═══════════════════════════════════════════════════════
+function openForm(action) {
+  state.action = action;
+  document.getElementById('form-breadcrumb').textContent = `📍 ${state.location} › ${action}`;
+  const container = document.getElementById('form-container');
+
+  if (action === 'Inbound') container.innerHTML = buildInboundForm();
+  else if (action === 'Outbound') container.innerHTML = buildOutboundForm();
+  else container.innerHTML = buildReturnsForm();
+
+  showScreen('form');
+  initTabSwitching();
+}
+
+// ═══════════════════════════════════════════════════════
+// FORM BUILDERS
+// ═══════════════════════════════════════════════════════
+function buildInboundForm() {
+  return `
+    <div class="form-section">
+      <div class="form-section-title">📋 Basic Details</div>
+      ${fieldDate('ib-date', 'Date')}
+      ${fieldReadonly('ib-email', 'Executive Email', state.user.email)}
+      ${fieldText('ib-tn', 'Transfer Note No', true)}
+      ${fieldNumber('ib-boxes', 'Total Boxes Received', true)}
+      ${fieldFile('ib-image', 'Upload Image (Required)', true)}
+    </div>
+    ${buildProductsSection('ib')}
+    <button class="submit-btn" onclick="submitInbound()">Submit Inbound Entry</button>
+    <div style="height:40px"></div>
+  `;
+}
+
+function buildOutboundForm() {
+  return `
+    <div class="form-section">
+      <div class="form-section-title">📋 Basic Details</div>
+      ${fieldDate('ob-date', 'Date')}
+      ${fieldReadonly('ob-email', 'Executive Email', state.user.email)}
+      ${fieldText('ob-channel', 'Channel Name', true)}
+      ${fieldText('ob-invoice', 'Invoice No', true)}
+      ${fieldNumber('ob-boxes', 'Total No of Boxes', true)}
+      ${fieldFile('ob-image', 'Final Order Image (Required)', true)}
+    </div>
+    ${buildProductsSection('ob')}
+    <button class="submit-btn" onclick="submitOutbound()">Submit Outbound Entry</button>
+    <div style="height:40px"></div>
+  `;
+}
+
+function buildReturnsForm() {
+  return `
+    <div class="form-section">
+      <div class="form-section-title">📋 Basic Details</div>
+      ${fieldDate('rt-date', 'Date')}
+      ${fieldReadonly('rt-email', 'Executive Email', state.user.email)}
+      ${fieldText('rt-channel', 'Channel Name', true)}
+      ${fieldText('rt-credit', 'Credit Note No', true)}
+      ${fieldFile('rt-image', 'Upload Image (Required)', true)}
+    </div>
+    <div class="form-section">
+      <div class="form-section-title">📦 Returned Products</div>
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="rt-fg">Finished Goods</button>
+      </div>
+      <div class="tab-pane active" id="rt-fg-pane">
+        <div id="rt-fg-rows">${buildReturnsFGRow(0)}</div>
+        <button class="add-row-btn" onclick="addRow('rt-fg','return-fg')">+ Add Product</button>
+      </div>
+    </div>
+    <button class="submit-btn" onclick="submitReturns()">Submit Returns Entry</button>
+    <div style="height:40px"></div>
+  `;
+}
+
+function buildProductsSection(prefix) {
+  const isOutbound = prefix === 'ob';
+  return `
+    <div class="form-section">
+      <div class="form-section-title">📦 Products</div>
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="${prefix}-fg">Finished Goods</button>
+        <button class="tab-btn" data-tab="${prefix}-pm">Packing Material</button>
+      </div>
+      <div class="tab-pane active" id="${prefix}-fg-pane">
+        <div id="${prefix}-fg-rows">${isOutbound ? buildOutboundFGRow(0) : buildInboundFGRow(0)}</div>
+        <button class="add-row-btn" onclick="addRow('${prefix}-fg','${isOutbound ? 'outbound-fg' : 'inbound-fg'}')">+ Add Product</button>
+      </div>
+      <div class="tab-pane" id="${prefix}-pm-pane">
+        <div id="${prefix}-pm-rows">${isOutbound ? buildOutboundPMRow(0) : buildInboundPMRow(0)}</div>
+        <button class="add-row-btn" onclick="addRow('${prefix}-pm','${isOutbound ? 'outbound-pm' : 'inbound-pm'}')">+ Add Product</button>
+      </div>
+    </div>
+  `;
+}
+
+// ── Row builders ──
+function fgDropdown(id) {
+  const opts = state.fgProducts.length
+    ? state.fgProducts.map(p => `<option value="${p}">${p}</option>`).join('')
+    : '<option value="">No products loaded</option>';
+  return `<select id="${id}" required><option value="">Select Product</option>${opts}</select>`;
+}
+function pmDropdown(id) {
+  const opts = state.pmProducts.length
+    ? state.pmProducts.map(p => `<option value="${p}">${p}</option>`).join('')
+    : '<option value="">No products loaded</option>';
+  return `<select id="${id}" required><option value="">Select Product</option>${opts}</select>`;
+}
+
+function buildInboundFGRow(i) {
+  return `<div class="product-row" id="ib-fg-row-${i}">
+    <div class="product-row-num">Product #${i+1}</div>
+    ${i>0?`<button class="remove-row-btn" onclick="removeRow('ib-fg-row-${i}')">×</button>`:''}
+    <div class="field"><label>Product <span class="req">*</span></label>${fgDropdown('ib-fg-prod-'+i)}</div>
+    <div class="field"><label>Batch No <span class="req">*</span></label><input type="text" id="ib-fg-batch-${i}" required /></div>
+    <div class="field"><label>Received Qty <span class="req">*</span></label><input type="number" id="ib-fg-rqty-${i}" min="0" required oninput="validateUsable('ib-fg-rqty-${i}','ib-fg-uqty-${i}')" /></div>
+    <div class="field"><label>Usable Qty <span class="req">*</span></label><input type="number" id="ib-fg-uqty-${i}" min="0" required oninput="validateUsable('ib-fg-rqty-${i}','ib-fg-uqty-${i}')" /><div class="qty-error" id="ib-fg-uqty-err-${i}"></div></div>
+  </div>`;
+}
+
+function buildInboundPMRow(i) {
+  return `<div class="product-row" id="ib-pm-row-${i}">
+    <div class="product-row-num">Item #${i+1}</div>
+    ${i>0?`<button class="remove-row-btn" onclick="removeRow('ib-pm-row-${i}')">×</button>`:''}
+    <div class="field"><label>Product <span class="req">*</span></label>${pmDropdown('ib-pm-prod-'+i)}</div>
+    <div class="field"><label>Received Qty <span class="req">*</span></label><input type="number" id="ib-pm-rqty-${i}" min="0" required oninput="validateUsable('ib-pm-rqty-${i}','ib-pm-uqty-${i}')" /></div>
+    <div class="field"><label>Usable Qty <span class="req">*</span></label><input type="number" id="ib-pm-uqty-${i}" min="0" required oninput="validateUsable('ib-pm-rqty-${i}','ib-pm-uqty-${i}')" /><div class="qty-error" id="ib-pm-uqty-err-${i}"></div></div>
+  </div>`;
+}
+
+function buildOutboundFGRow(i) {
+  return `<div class="product-row" id="ob-fg-row-${i}">
+    <div class="product-row-num">Product #${i+1}</div>
+    ${i>0?`<button class="remove-row-btn" onclick="removeRow('ob-fg-row-${i}')">×</button>`:''}
+    <div class="field"><label>Product <span class="req">*</span></label>${fgDropdown('ob-fg-prod-'+i)}</div>
+    <div class="field"><label>Batch No <span class="req">*</span></label><input type="text" id="ob-fg-batch-${i}" required /></div>
+    <div class="field"><label>Sent Qty <span class="req">*</span></label><input type="number" id="ob-fg-sqty-${i}" min="0" required /></div>
+  </div>`;
+}
+
+function buildOutboundPMRow(i) {
+  return `<div class="product-row" id="ob-pm-row-${i}">
+    <div class="product-row-num">Item #${i+1}</div>
+    ${i>0?`<button class="remove-row-btn" onclick="removeRow('ob-pm-row-${i}')">×</button>`:''}
+    <div class="field"><label>Product <span class="req">*</span></label>${pmDropdown('ob-pm-prod-'+i)}</div>
+    <div class="field"><label>Sent Qty <span class="req">*</span></label><input type="number" id="ob-pm-sqty-${i}" min="0" required /></div>
+  </div>`;
+}
+
+function buildReturnsFGRow(i) {
+  return `<div class="product-row" id="rt-fg-row-${i}">
+    <div class="product-row-num">Product #${i+1}</div>
+    ${i>0?`<button class="remove-row-btn" onclick="removeRow('rt-fg-row-${i}')">×</button>`:''}
+    <div class="field"><label>Product Code <span class="req">*</span></label>${fgDropdown('rt-fg-prod-'+i)}</div>
+    <div class="field"><label>Product Batch No <span class="req">*</span></label><input type="text" id="rt-fg-batch-${i}" required /></div>
+    <div class="field"><label>Returned Qty <span class="req">*</span></label><input type="number" id="rt-fg-rqty-${i}" min="0" required oninput="validateUsable('rt-fg-rqty-${i}','rt-fg-uqty-${i}')" /></div>
+    <div class="field"><label>Usable Qty <span class="req">*</span></label><input type="number" id="rt-fg-uqty-${i}" min="0" required oninput="validateUsable('rt-fg-rqty-${i}','rt-fg-uqty-${i}')" /><div class="qty-error" id="rt-fg-uqty-err-${i}"></div></div>
+  </div>`;
+}
+
+// ── Dynamic row management ──
+const rowCounters = {};
+function addRow(prefix, type) {
+  if (!rowCounters[prefix]) rowCounters[prefix] = 1;
+  const i = rowCounters[prefix]++;
+  const container = document.getElementById(prefix + '-rows');
+  const div = document.createElement('div');
+  div.innerHTML = type === 'inbound-fg' ? buildInboundFGRow(i)
+                : type === 'inbound-pm' ? buildInboundPMRow(i)
+                : type === 'outbound-fg' ? buildOutboundFGRow(i)
+                : type === 'outbound-pm' ? buildOutboundPMRow(i)
+                : buildReturnsFGRow(i);
+  container.appendChild(div.firstElementChild);
+}
+function removeRow(id) {
+  const el = document.getElementById(id);
+  if (el) el.remove();
+}
+
+// ═══════════════════════════════════════════════════════
+// TAB SWITCHING
+// ═══════════════════════════════════════════════════════
+function initTabSwitching() {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const tab = this.dataset.tab;
+      const tabBar = this.closest('.tab-bar');
+      tabBar.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const section = this.closest('.form-section');
+      section.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      const pane = document.getElementById(tab + '-pane');
+      if (pane) pane.classList.add('active');
+    });
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+// FIELD HELPERS
+// ═══════════════════════════════════════════════════════
+function fieldDate(id, label) {
+  return `<div class="field"><label>${label}</label>
+    <input type="date" id="${id}" value="${todayStr()}" /></div>`;
+}
+function fieldReadonly(id, label, value) {
+  return `<div class="field"><label>${label}</label>
+    <input type="text" id="${id}" value="${value}" readonly /></div>`;
+}
+function fieldText(id, label, req = false) {
+  return `<div class="field"><label>${label}${req?'<span class="req"> *</span>':''}</label>
+    <input type="text" id="${id}" ${req?'required':''} /></div>`;
+}
+function fieldNumber(id, label, req = false) {
+  return `<div class="field"><label>${label}${req?'<span class="req"> *</span>':''}</label>
+    <input type="number" id="${id}" min="0" ${req?'required':''} /></div>`;
+}
+const FILE_CACHE = {};
+function fieldFile(id, label, req = false) {
+  return `<div class="field"><label>${label}${req?'<span class="req"> *</span>':''}</label>
+    <div class="file-trigger" id="${id}-trigger" onclick="openPicker('${id}')">
+      <span class="file-trigger-icon">📎</span>
+      <span class="file-trigger-label" id="${id}-label">Tap to attach image</span>
+      <span class="file-trigger-arrow">›</span>
+    </div></div>`;
+}
+function getVal(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function getFile(id) { return FILE_CACHE[id] || null; }
+
+// ═══════════════════════════════════════════════════════
+// COLLECT PRODUCT ROWS
+// ═══════════════════════════════════════════════════════
+function collectRows(prefix, type) {
+  const container = document.getElementById(prefix + '-rows');
+  if (!container) return [];
+  return Array.from(container.querySelectorAll('.product-row')).map(row => {
+    const idMatch = row.id.match(/-(\d+)$/);
+    const i = idMatch ? idMatch[1] : 0;
+    if (type === 'inbound-fg') return {
+      product: row.querySelector(`select`).value,
+      batch: row.querySelector(`input[type=text]`).value,
+      receivedQty: row.querySelectorAll(`input[type=number]`)[0].value,
+      usableQty: row.querySelectorAll(`input[type=number]`)[1].value,
+    };
+    if (type === 'inbound-pm') return {
+      product: row.querySelector(`select`).value,
+      receivedQty: row.querySelectorAll(`input[type=number]`)[0].value,
+      usableQty: row.querySelectorAll(`input[type=number]`)[1].value,
+    };
+    if (type === 'outbound-fg') return {
+      product: row.querySelector(`select`).value,
+      batch: row.querySelector(`input[type=text]`).value,
+      sentQty: row.querySelector(`input[type=number]`).value,
+    };
+    if (type === 'outbound-pm') return {
+      product: row.querySelector(`select`).value,
+      sentQty: row.querySelector(`input[type=number]`).value,
+    };
+    if (type === 'return-fg') return {
+      product: row.querySelector(`select`).value,
+      batch: row.querySelector(`input[type=text]`).value,
+      returnedQty: row.querySelectorAll(`input[type=number]`)[0].value,
+      usableQty: row.querySelectorAll(`input[type=number]`)[1].value,
+    };
+    return {};
+  }).filter(r => r.product);
+}
+
+// ═══════════════════════════════════════════════════════
+// SUBMIT INBOUND
+// ═══════════════════════════════════════════════════════
+async function submitInbound() {
+  const date = getVal('ib-date');
+  const tn = getVal('ib-tn');
+  const boxes = getVal('ib-boxes');
+  const image = getFile('ib-image');
+
+  if (!tn || !boxes || !image) { showToast('Please fill all required fields and upload an image.', true); return; }
+  if (!validateAllUsable('ib-fg-','rqty-','uqty-') || !validateAllUsable('ib-pm-','rqty-','uqty-')) { showToast('⚠ Usable qty cannot exceed Received qty.', true); return; }
+
+  showLoader('Uploading image…');
+  try {
+    const fileName = `${state.location}_${tn}_${date}`;
+    const driveUrl = await uploadToDrive(image, fileName, CONFIG.DRIVE_INBOUND_FOLDER);
+
+    const fgRows = collectRows('ib-fg', 'inbound-fg');
+    const pmRows = collectRows('ib-pm', 'inbound-pm');
+
+    showLoader('Saving to spreadsheet…');
+    const sheetName = `${state.location}_Inbound`;
+    const rows = buildInboundRows(date, state.user.email, tn, boxes, driveUrl, fgRows, pmRows);
+    await appendToSheet(sheetName, rows);
+
+    showSuccess(`Inbound entry saved for ${state.location}`);
+  } catch (e) {
+    console.error(e);
+    showToast('Error: ' + e.message, true);
+  } finally {
+    hideLoader();
+  }
+}
+
+function buildInboundRows(date, email, tn, boxes, imageUrl, fgRows, pmRows) {
+  const rows = [];
+  if (!fgRows.length && !pmRows.length) {
+    rows.push([date, email, tn, boxes, imageUrl, '', '', '', '', '', '', '']);
+  }
+  fgRows.forEach(r => {
+    rows.push([date, email, tn, boxes, imageUrl, 'Finished Goods', r.product, r.batch, r.receivedQty, r.usableQty, '', '']);
+  });
+  pmRows.forEach(r => {
+    rows.push([date, email, tn, boxes, imageUrl, 'Packing Material', r.product, '', r.receivedQty, r.usableQty, '', '']);
+  });
+  return rows;
+}
+
+// ═══════════════════════════════════════════════════════
+// SUBMIT OUTBOUND
+// ═══════════════════════════════════════════════════════
+async function submitOutbound() {
+  const date = getVal('ob-date');
+  const channel = getVal('ob-channel');
+  const invoice = getVal('ob-invoice');
+  const boxes = getVal('ob-boxes');
+  const image = getFile('ob-image');
+
+  if (!channel || !invoice || !boxes || !image) { showToast('Please fill all required fields and upload an image.', true); return; }
+
+  showLoader('Uploading image…');
+  try {
+    const fileName = `${state.location}_${channel}_${invoice}`;
+    const driveUrl = await uploadToDrive(image, fileName, CONFIG.DRIVE_OUTBOUND_FOLDER);
+
+    const fgRows = collectRows('ob-fg', 'outbound-fg');
+    const pmRows = collectRows('ob-pm', 'outbound-pm');
+
+    showLoader('Saving to spreadsheet…');
+    const sheetName = `${state.location}_Outbound`;
+    const rows = buildOutboundRows(date, state.user.email, channel, invoice, boxes, driveUrl, fgRows, pmRows);
+    await appendToSheet(sheetName, rows);
+
+    showSuccess(`Outbound entry saved for ${state.location}`);
+  } catch (e) {
+    console.error(e);
+    showToast('Error: ' + e.message, true);
+  } finally {
+    hideLoader();
+  }
+}
+
+function buildOutboundRows(date, email, channel, invoice, boxes, imageUrl, fgRows, pmRows) {
+  const rows = [];
+  if (!fgRows.length && !pmRows.length) {
+    rows.push([date, email, channel, invoice, boxes, imageUrl, '', '', '', '', '']);
+  }
+  fgRows.forEach(r => {
+    rows.push([date, email, channel, invoice, boxes, imageUrl, 'Finished Goods', r.product, r.batch, r.sentQty, '']);
+  });
+  pmRows.forEach(r => {
+    rows.push([date, email, channel, invoice, boxes, imageUrl, 'Packing Material', r.product, '', r.sentQty, '']);
+  });
+  return rows;
+}
+
+// ═══════════════════════════════════════════════════════
+// SUBMIT RETURNS
+// ═══════════════════════════════════════════════════════
+async function submitReturns() {
+  const date = getVal('rt-date');
+  const channel = getVal('rt-channel');
+  const credit = getVal('rt-credit');
+  const image = getFile('rt-image');
+
+  if (!channel || !credit || !image) { showToast('Please fill all required fields and upload an image.', true); return; }
+  if (!validateAllUsable('rt-fg-','rqty-','uqty-')) { showToast('⚠ Usable qty cannot exceed Returned qty.', true); return; }
+
+  showLoader('Uploading image…');
+  try {
+    const fileName = `${state.location}_${channel}_${credit}`;
+    const driveUrl = await uploadToDrive(image, fileName, CONFIG.DRIVE_RETURNS_FOLDER);
+
+    const fgRows = collectRows('rt-fg', 'return-fg');
+
+    showLoader('Saving to spreadsheet…');
+    const sheetName = `${state.location}_Returns`;
+    const rows = buildReturnsRows(date, state.user.email, channel, credit, driveUrl, fgRows);
+    await appendToSheet(sheetName, rows);
+
+    showSuccess(`Returns entry saved for ${state.location}`);
+  } catch (e) {
+    console.error(e);
+    showToast('Error: ' + e.message, true);
+  } finally {
+    hideLoader();
+  }
+}
+
+function buildReturnsRows(date, email, channel, credit, imageUrl, fgRows) {
+  if (!fgRows.length) return [[date, email, channel, credit, imageUrl, '', '', '', '']];
+  return fgRows.map(r => [date, email, channel, credit, imageUrl, r.product, r.batch, r.returnedQty, r.usableQty]);
+}
+
+// ════════════════════════════════════════════════════════
+// GOOGLE DRIVE UPLOAD  (with root-Drive fallback)
+// ════════════════════════════════════════════════════════
+async function uploadToDrive(file, fileName, folderId) {
+  const safeName = fileName.replace(/[\/\\:*?"<>|]/g, '_');
+  const ext      = (file.name||'img').includes('.') ? (file.name||'img').split('.').pop() : 'jpg';
+  const fullName = safeName + '.' + ext;
+  const mimeType = file.type || 'image/jpeg';
+  const base64   = file.dataUrl.split(',')[1];
+  const binary   = atob(base64);
+  const bytes    = new Uint8Array(binary.length);
+  for (let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
+  const fileBytes = bytes.buffer;
+
+  const attempt = async (parentId) => {
+    const meta = { name: fullName };
+    if (parentId) meta.parents = [parentId];
+    const form = new FormData();
+    form.append('metadata', new Blob([JSON.stringify(meta)], { type: 'application/json' }));
+    form.append('file', new Blob([fileBytes], { type: mimeType }));
+    const res = await fetch(
+      'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink',
+      { method: 'POST', headers: { Authorization: 'Bearer ' + state.accessToken }, body: form }
+    );
+    const json = await res.json();
+    return { ok: res.ok, status: res.status, json };
+  };
+
+  let r = await attempt(folderId);
+  if (!r.ok) {
+    const errStatus = (r.json?.error?.status || '').toUpperCase();
+    const errMsg    = (r.json?.error?.message || '').toLowerCase();
+    if (r.status === 404 || errStatus === 'NOT_FOUND' || errMsg.includes('not found')) {
+      showToast('Folder not shared — saving to My Drive instead', false);
+      r = await attempt(null);
+    }
+  }
+  if (!r.ok) {
+    const msg = r.json?.error?.message || JSON.stringify(r.json);
+    if (r.status === 401) throw new Error('Session expired — please sign out and sign back in.');
+    if (r.status === 403) throw new Error('Drive access denied — sign out and sign back in.');
+    throw new Error('Drive upload failed (' + r.status + '): ' + msg);
+  }
+  const fileId = r.json.id;
+  await fetch('https://www.googleapis.com/drive/v3/files/' + fileId + '/permissions', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + state.accessToken, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ role: 'reader', type: 'anyone' }),
+  }).catch(() => {});
+  return r.json.webViewLink || 'https://drive.google.com/file/d/' + fileId + '/view';
+}
+
+// ═══════════════════════════════════════════════════════
+// GOOGLE SHEETS APPEND
+// ═══════════════════════════════════════════════════════
+async function appendToSheet(sheetName, rows) {
+  // Ensure sheet exists
+  await ensureSheet(sheetName);
+
+  const url = `https://sheets.googleapis.com/v4/spreadsheets/${CONFIG.SHEET_ID}/values/${encodeURIComponent(sheetName)}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
+  const r = await fetch(url, {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + state.accessToken,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ values: rows }),
+  });
+  if (!r.ok) {
+    const err = await r.json();
+    throw new Error('Sheets append failed: ' + JSON.stringify(err.error?.message || err));
+  }
+}
+
+async function ensureSheet(sheetName) {
+  // Get existing sheets
+  const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${CONFIG.SHEET_ID}?fields=sheets.properties.title`, {
+    headers: { Authorization: 'Bearer ' + state.accessToken },
+  });
+  const data = await r.json();
+  const existing = (data.sheets || []).map(s => s.properties.title);
+  if (existing.includes(sheetName)) return;
+
+  // Create the sheet
+  await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${CONFIG.SHEET_ID}:batchUpdate`, {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + state.accessToken,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      requests: [{ addSheet: { properties: { title: sheetName } } }],
+    }),
+  });
+
+  // Add headers
+  const headers = sheetName.endsWith('_Inbound')
+    ? [['Date', 'Executive Email', 'Transfer Note No', 'Total Boxes', 'Image URL', 'Product Type', 'Product', 'Batch No', 'Received Qty', 'Usable Qty', '', '']]
+    : sheetName.endsWith('_Outbound')
+    ? [['Date', 'Executive Email', 'Channel Name', 'Invoice No', 'Total Boxes', 'Image URL', 'Product Type', 'Product', 'Batch No', 'Sent Qty', '']]
+    : [['Date', 'Executive Email', 'Channel Name', 'Credit Note No', 'Image URL', 'Product', 'Batch No', 'Returned Qty', 'Usable Qty']];
+
+  await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${CONFIG.SHEET_ID}/values/${encodeURIComponent(sheetName)}:append?valueInputOption=USER_ENTERED`, {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + state.accessToken,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ values: headers }),
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+// QTY VALIDATION
+// ═══════════════════════════════════════════════════════
+function validateUsable(refId, usableId) {
+  const refEl = document.getElementById(refId);
+  const useEl = document.getElementById(usableId);
+  if (!refEl || !useEl) return true;
+  const errId = usableId.replace(/^(.*?)(\d+)$/, '$1err-$2');
+  const errEl = document.getElementById(errId);
+  const refVal = parseFloat(refEl.value);
+  const useVal = parseFloat(useEl.value);
+  const bad = !isNaN(refVal) && !isNaN(useVal) && useVal > refVal;
+  useEl.classList.toggle('qty-invalid', bad);
+  if (errEl) {
+    errEl.textContent = bad ? `⚠ Usable qty (${useVal}) cannot exceed received/returned qty (${refVal})` : '';
+    errEl.classList.toggle('visible', bad);
+  }
+  return !bad;
+}
+function validateAllUsable(prefix, refSuffix, usableSuffix) {
+  let valid = true;
+  document.querySelectorAll('[id^="' + prefix + '"]').forEach(el => {
+    if (!el.id.includes(usableSuffix)) return;
+    const idx = el.id.match(/(\d+)$/)?.[1];
+    if (idx !== undefined) {
+      const refEl = document.getElementById(prefix + refSuffix + idx);
+      if (refEl && !validateUsable(refEl.id, el.id)) valid = false;
+    }
+  });
+  return valid;
+}
+
+// ═══════════════════════════════════════════════════════
+// SUCCESS
+// ═══════════════════════════════════════════════════════
+function showSuccess(msg) {
+  document.getElementById('success-msg').textContent = msg;
+  showScreen('success');
+}
+
+// ═══════════════════════════════════════════════════════
+// VIEW ENTRIES + EDIT
+// ═══════════════════════════════════════════════════════
+let _entriesAction  = null;
+let _allSheetRows   = [];   // all rows including header (row[0]=header)
+let _editingGroup   = null; // { sheetName, rowIndices, originalRows }
+
+async function viewEntries(action) {
+  _entriesAction = action;
+  const sheetName = `${state.location}_${action}`;
+  const monthLabel = new Date().toLocaleString('default', { month: 'long', year: 'numeric' });
+
+  document.getElementById('entries-breadcrumb').textContent = `📍 ${state.location} › ${action}`;
+  document.getElementById('entries-title').textContent      = `${monthLabel} — ${action}`;
+  document.getElementById('channel-filter-wrap').style.display = action === 'Inbound' ? 'none' : 'block';
+  document.getElementById('entries-loading').style.display  = 'flex';
+  document.getElementById('entries-list').innerHTML         = '';
+  document.getElementById('entries-empty').style.display    = 'none';
+  showScreen('entries');
+
+  try {
+    const rows = await fetchSheetValues(CONFIG.SHEET_ID, sheetName);
+    _allSheetRows = rows;
+
+    if (rows.length <= 1) { showEmptyEntries(); return; }
+
+    const dataRows = rows.slice(1);
+    const now = new Date();
+    const filteredRows = dataRows.filter(r => {
+      const d = new Date(r[0]);
+      return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+    });
+
+    if (!filteredRows.length) { showEmptyEntries(); return; }
+
+    // Populate channel dropdown
+    if (action !== 'Inbound') {
+      const colIdx = 2; // channel col
+      const channels = [...new Set(filteredRows.map(r => r[colIdx]).filter(Boolean))].sort();
+      const sel = document.getElementById('channel-filter-select');
+      sel.innerHTML = '<option value="">All Channels</option>' +
+        channels.map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+
+    renderEntries(filteredRows);
+  } catch(e) {
+    console.error(e);
+    showToast('Could not load entries: ' + e.message, true);
+  } finally {
+    document.getElementById('entries-loading').style.display = 'none';
+  }
+}
+
+function applyChannelFilter() {
+  const channel = document.getElementById('channel-filter-select').value;
+  if (_allSheetRows.length <= 1) return;
+  const now = new Date();
+  let rows = _allSheetRows.slice(1).filter(r => {
+    const d = new Date(r[0]);
+    return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+  });
+  if (channel) rows = rows.filter(r => r[2] === channel);
+  if (!rows.length) { showEmptyEntries(); return; }
+  renderEntries(rows);
+}
+
+function showEmptyEntries() {
+  document.getElementById('entries-loading').style.display = 'none';
+  document.getElementById('entries-list').innerHTML        = '';
+  document.getElementById('entries-empty').style.display   = 'block';
+}
+
+function renderEntries(rows) {
+  // Group by reference key (TN / Invoice / Credit) + date
+  const refKey = r => {
+    if (_entriesAction === 'Inbound')  return r[0] + '||' + r[2];  // date+TN
+    if (_entriesAction === 'Outbound') return r[0] + '||' + r[3];  // date+Invoice
+    return r[0] + '||' + r[3];                                      // date+Credit
+  };
+
+  const groups = {};
+  const groupOrder = [];
+  rows.forEach((row, i) => {
+    const k = refKey(row);
+    if (!groups[k]) { groups[k] = []; groupOrder.push(k); }
+    groups[k].push(row);
+  });
+
+  const html = `<div class="entries-count">${groupOrder.length} entr${groupOrder.length===1?'y':'ies'} this month</div>` +
+    groupOrder.reverse().map((k, gi) => {
+      const g = groups[k];
+      const r0 = g[0];
+
+      let refBadge='', metaTags='';
+      if (_entriesAction === 'Inbound') {
+        refBadge = `TN: ${r0[2]}`;
+        metaTags = `<span class="entry-meta-tag">📦 ${r0[3]||'?'} boxes</span><span class="entry-meta-tag">👤 ${r0[1]}</span>`;
+      } else if (_entriesAction === 'Outbound') {
+        refBadge = `Inv: ${r0[3]}`;
+        metaTags = `<span class="entry-meta-tag">🏪 ${r0[2]}</span><span class="entry-meta-tag">📦 ${r0[4]||'?'} boxes</span><span class="entry-meta-tag">👤 ${r0[1]}</span>`;
+      } else {
+        refBadge = `CR: ${r0[3]}`;
+        metaTags = `<span class="entry-meta-tag">🏪 ${r0[2]}</span><span class="entry-meta-tag">👤 ${r0[1]}</span>`;
+      }
+
+      // Product rows
+      const prodRows = g.filter(r => {
+        if (_entriesAction === 'Inbound')  return r[6];
+        if (_entriesAction === 'Outbound') return r[7];
+        return r[5];
+      }).map(r => {
+        if (_entriesAction === 'Inbound') return `<div class="entry-prod-row"><div class="entry-prod-name">${r[6]}</div><span class="entry-prod-detail">Type: ${r[5]||'—'}</span><span class="entry-prod-detail">Batch: ${r[7]||'—'}</span><span class="entry-prod-detail">Rcv: ${r[8]||'—'}</span><span class="entry-prod-detail">Usable: ${r[9]||'—'}</span></div>`;
+        if (_entriesAction === 'Outbound') return `<div class="entry-prod-row"><div class="entry-prod-name">${r[7]}</div><span class="entry-prod-detail">Type: ${r[6]||'—'}</span><span class="entry-prod-detail">Batch: ${r[8]||'—'}</span><span class="entry-prod-detail">Sent: ${r[9]||'—'}</span></div>`;
+        return `<div class="entry-prod-row"><div class="entry-prod-name">${r[5]}</div><span class="entry-prod-detail">Batch: ${r[6]||'—'}</span><span class="entry-prod-detail">Ret: ${r[7]||'—'}</span><span class="entry-prod-detail">Usable: ${r[8]||'—'}</span></div>`;
+      }).join('');
+
+      const pid = `ep-${gi}`;
+      const prodsHtml = prodRows ? `
+        <button class="entry-prods-toggle" onclick="const e=document.getElementById('${pid}');e.classList.toggle('open');this.textContent=e.classList.contains('open')?'▲ Hide Products':'▼ Show Products'">▼ Show Products</button>
+        <div class="entry-prods" id="${pid}">${prodRows}</div>` : '';
+
+      // Store group data for edit — encode as JSON in data attribute
+      const groupData = encodeURIComponent(JSON.stringify(g));
+
+      return `<div class="entry-card">
+        <div class="entry-card-header">
+          <span class="entry-card-date">${r0[0]}</span>
+          <span class="entry-card-ref">${refBadge}</span>
+        </div>
+        <div class="entry-meta-row">${metaTags}</div>
+        ${prodsHtml}
+        <div class="entry-card-actions">
+          <button class="entry-edit-btn" onclick="openEditModal(decodeURIComponent('${groupData}'))">✏️ Edit Entry</button>
+        </div>
+      </div>`;
+    }).join('');
+
+  document.getElementById('entries-list').innerHTML = html;
+}
+
+// ── EDIT MODAL ──
+function openEditModal(groupDataStr) {
+  const groupRows = JSON.parse(groupDataStr);
+  const r0 = groupRows[0];
+  const action = _entriesAction;
+  document.getElementById('edit-modal-title').textContent = `Edit ${action} Entry`;
+
+  // Build a simple edit form pre-filled with existing values
+  let formHtml = '';
+
+  if (action === 'Inbound') {
+    formHtml = `
+      <div class="form-section">
+        <div class="form-section-title">📋 Basic Details</div>
+        <div class="field"><label>Date</label><input type="date" id="ed-date" value="${r0[0]}" /></div>
+        <div class="field"><label>Transfer Note No <span class="req">*</span></label><input type="text" id="ed-tn" value="${r0[2]||''}" required /></div>
+        <div class="field"><label>Total Boxes <span class="req">*</span></label><input type="number" id="ed-boxes" value="${r0[3]||''}" min="0" required /></div>
+        <div class="field"><label>Image (leave blank to keep current)</label>
+          <div class="file-trigger" id="ed-image-trigger" onclick="openPicker('ed-image')">
+            <span class="file-trigger-icon">📎</span>
+            <span class="file-trigger-label" id="ed-image-label">Keep current image</span>
+            <span class="file-trigger-arrow">›</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-section">
+        <div class="form-section-title">📦 Products</div>
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="ed-fg">Finished Goods</button>
+          <button class="tab-btn" data-tab="ed-pm">Packing Material</button>
+        </div>
+        <div class="tab-pane active" id="ed-fg-pane">
+          <div id="ed-fg-rows">${groupRows.filter(r=>r[5]==='Finished Goods').map((r,i)=>buildEditIBFGRow(i,r)).join('')||buildEditIBFGRow(0,null)}</div>
+          <button class="add-row-btn" onclick="addEditRow('ed-fg','ib-fg')">+ Add Product</button>
+        </div>
+        <div class="tab-pane" id="ed-pm-pane">
+          <div id="ed-pm-rows">${groupRows.filter(r=>r[5]==='Packing Material').map((r,i)=>buildEditIBPMRow(i,r)).join('')||buildEditIBPMRow(0,null)}</div>
+          <button class="add-row-btn" onclick="addEditRow('ed-pm','ib-pm')">+ Add Item</button>
+        </div>
+      </div>`;
+  } else if (action === 'Outbound') {
+    formHtml = `
+      <div class="form-section">
+        <div class="form-section-title">📋 Basic Details</div>
+        <div class="field"><label>Date</label><input type="date" id="ed-date" value="${r0[0]}" /></div>
+        <div class="field"><label>Channel Name <span class="req">*</span></label><input type="text" id="ed-channel" value="${r0[2]||''}" required /></div>
+        <div class="field"><label>Invoice No <span class="req">*</span></label><input type="text" id="ed-invoice" value="${r0[3]||''}" required /></div>
+        <div class="field"><label>Total Boxes <span class="req">*</span></label><input type="number" id="ed-boxes" value="${r0[4]||''}" min="0" required /></div>
+        <div class="field"><label>Image (leave blank to keep current)</label>
+          <div class="file-trigger" id="ed-image-trigger" onclick="openPicker('ed-image')">
+            <span class="file-trigger-icon">📎</span>
+            <span class="file-trigger-label" id="ed-image-label">Keep current image</span>
+            <span class="file-trigger-arrow">›</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-section">
+        <div class="form-section-title">📦 Products</div>
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="ed-fg">Finished Goods</button>
+          <button class="tab-btn" data-tab="ed-pm">Packing Material</button>
+        </div>
+        <div class="tab-pane active" id="ed-fg-pane">
+          <div id="ed-fg-rows">${groupRows.filter(r=>r[6]==='Finished Goods').map((r,i)=>buildEditOBFGRow(i,r)).join('')||buildEditOBFGRow(0,null)}</div>
+          <button class="add-row-btn" onclick="addEditRow('ed-fg','ob-fg')">+ Add Product</button>
+        </div>
+        <div class="tab-pane" id="ed-pm-pane">
+          <div id="ed-pm-rows">${groupRows.filter(r=>r[6]==='Packing Material').map((r,i)=>buildEditOBPMRow(i,r)).join('')||buildEditOBPMRow(0,null)}</div>
+          <button class="add-row-btn" onclick="addEditRow('ed-pm','ob-pm')">+ Add Item</button>
+        </div>
+      </div>`;
+  } else {
+    formHtml = `
+      <div class="form-section">
+        <div class="form-section-title">📋 Basic Details</div>
+        <div class="field"><label>Date</label><input type="date" id="ed-date" value="${r0[0]}" /></div>
+        <div class="field"><label>Channel Name <span class="req">*</span></label><input type="text" id="ed-channel" value="${r0[2]||''}" required /></div>
+        <div class="field"><label>Credit Note No <span class="req">*</span></label><input type="text" id="ed-credit" value="${r0[3]||''}" required /></div>
+        <div class="field"><label>Image (leave blank to keep current)</label>
+          <div class="file-trigger" id="ed-image-trigger" onclick="openPicker('ed-image')">
+            <span class="file-trigger-icon">📎</span>
+            <span class="file-trigger-label" id="ed-image-label">Keep current image</span>
+            <span class="file-trigger-arrow">›</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-section">
+        <div class="form-section-title">📦 Returned Products</div>
+        <div id="ed-fg-rows">${groupRows.filter(r=>r[5]).map((r,i)=>buildEditRTRow(i,r)).join('')||buildEditRTRow(0,null)}</div>
+        <button class="add-row-btn" onclick="addEditRow('ed-fg','rt-fg')">+ Add Product</button>
+      </div>`;
+  }
+
+  document.getElementById('edit-form-container').innerHTML = formHtml;
+  initTabSwitching();
+
+  // Wire save button — stores original rows for deletion
+  _editingGroup = { sheetName: `${state.location}_${action}`, originalRows: groupRows };
+  document.getElementById('edit-save-btn').onclick = saveEdit;
+
+  document.getElementById('edit-modal').style.display = 'block';
+  document.getElementById('edit-modal').scrollTop = 0;
+}
+
+function closeEditModal() {
+  document.getElementById('edit-modal').style.display = 'none';
+  delete FILE_CACHE['ed-image'];
+}
+
+// ── Edit row builders (pre-filled) ──
+function buildEditIBFGRow(i, r) {
+  const prod=r?r[6]:'', batch=r?r[7]:'', rqty=r?r[8]:'', uqty=r?r[9]:'';
+  return `<div class="product-row" id="ed-fg-row-${i}">
+    <div class="product-row-num">Product #${i+1}</div>
+    ${i>0?`<button class="remove-row-btn" onclick="removeRow('ed-fg-row-${i}')">×</button>`:''}
+    <div class="field"><label>Product <span class="req">*</span></label>${fgDropdownVal('ed-fg-prod-'+i, prod)}</div>
+    <div class="field"><label>Batch No <span class="req">*</span></label><input type="text" id="ed-fg-batch-${i}" value="${batch}" required /></div>
+    <div class="field"><label>Received Qty <span class="req">*</span></label><input type="number" id="ed-fg-rqty-${i}" value="${rqty}" min="0" required /></div>
+    <div class="field"><label>Usable Qty <span class="req">*</span></label><input type="number" id="ed-fg-uqty-${i}" value="${uqty}" min="0" required /></div>
+  </div>`;
+}
+function buildEditIBPMRow(i, r) {
+  const prod=r?r[6]:'', rqty=r?r[8]:'', uqty=r?r[9]:'';
+  return `<div class="product-row" id="ed-pm-row-${i}">
+    <div class="product-row-num">Item #${i+1}</div>
+    ${i>0?`<button class="remove-row-btn" onclick="removeRow('ed-pm-row-${i}')">×</button>`:''}
+    <div class="field"><label>Product <span class="req">*</span></label>${pmDropdownVal('ed-pm-prod-'+i, prod)}</div>
+    <div class="field"><label>Received Qty <span class="req">*</span></label><input type="number" id="ed-pm-rqty-${i}" value="${rqty}" min="0" required /></div>
+    <div class="field"><label>Usable Qty <span class="req">*</span></label><input type="number" id="ed-pm-uqty-${i}" value="${uqty}" min="0" required /></div>
+  </div>`;
+}
+function buildEditOBFGRow(i, r) {
+  const prod=r?r[7]:'', batch=r?r[8]:'', sqty=r?r[9]:'';
+  return `<div class="product-row" id="ed-fg-row-${i}">
+    <div class="product-row-num">Product #${i+1}</div>
+    ${i>0?`<button class="remove-row-btn" onclick="removeRow('ed-fg-row-${i}')">×</button>`:''}
+    <div class="field"><label>Product <span class="req">*</span></label>${fgDropdownVal('ed-fg-prod-'+i, prod)}</div>
+    <div class="field"><label>Batch No <span class="req">*</span></label><input type="text" id="ed-fg-batch-${i}" value="${batch}" required /></div>
+    <div class="field"><label>Sent Qty <span class="req">*</span></label><input type="number" id="ed-fg-sqty-${i}" value="${sqty}" min="0" required /></div>
+  </div>`;
+}
+function buildEditOBPMRow(i, r) {
+  const prod=r?r[6]:'', sqty=r?r[9]:'';
+  return `<div class="product-row" id="ed-pm-row-${i}">
+    <div class="product-row-num">Item #${i+1}</div>
+    ${i>0?`<button class="remove-row-btn" onclick="removeRow('ed-pm-row-${i}')">×</button>`:''}
+    <div class="field"><label>Product <span class="req">*</span></label>${pmDropdownVal('ed-pm-prod-'+i, prod)}</div>
+    <div class="field"><label>Sent Qty <span class="req">*</span></label><input type="number" id="ed-pm-sqty-${i}" value="${sqty}" min="0" required /></div>
+  </div>`;
+}
+function buildEditRTRow(i, r) {
+  const prod=r?r[5]:'', batch=r?r[6]:'', rqty=r?r[7]:'', uqty=r?r[8]:'';
+  return `<div class="product-row" id="ed-fg-row-${i}">
+    <div class="product-row-num">Product #${i+1}</div>
+    ${i>0?`<button class="remove-row-btn" onclick="removeRow('ed-fg-row-${i}')">×</button>`:''}
+    <div class="field"><label>Product Code <span class="req">*</span></label>${fgDropdownVal('ed-fg-prod-'+i, prod)}</div>
+    <div class="field"><label>Batch No <span class="req">*</span></label><input type="text" id="ed-fg-batch-${i}" value="${batch}" required /></div>
+    <div class="field"><label>Returned Qty <span class="req">*</span></label><input type="number" id="ed-fg-rqty-${i}" value="${rqty}" min="0" required /></div>
+    <div class="field"><label>Usable Qty <span class="req">*</span></label><input type="number" id="ed-fg-uqty-${i}" value="${uqty}" min="0" required /></div>
+  </div>`;
+}
+
+// Dropdown helpers with pre-selected value
+function fgDropdownVal(id, selected) {
+  const opts = state.fgProducts.map(p => `<option value="${p}"${p===selected?' selected':''}>${p}</option>`).join('');
+  return `<select id="${id}" required><option value="">Select Product</option>${opts}</select>`;
+}
+function pmDropdownVal(id, selected) {
+  const opts = state.pmProducts.map(p => `<option value="${p}"${p===selected?' selected':''}>${p}</option>`).join('');
+  return `<select id="${id}" required><option value="">Select Product</option>${opts}</select>`;
+}
+
+let _editRowCounters = {};
+function addEditRow(containerId, type) {
+  if (!_editRowCounters[containerId]) {
+    _editRowCounters[containerId] = document.getElementById(containerId+'-rows').querySelectorAll('.product-row').length;
+  }
+  const i = _editRowCounters[containerId]++;
+  const div = document.createElement('div');
+  div.innerHTML = type==='ib-fg' ? buildEditIBFGRow(i,null)
+                : type==='ib-pm' ? buildEditIBPMRow(i,null)
+                : type==='ob-fg' ? buildEditOBFGRow(i,null)
+                : type==='ob-pm' ? buildEditOBPMRow(i,null)
+                : buildEditRTRow(i,null);
+  document.getElementById(containerId+'-rows').appendChild(div.firstElementChild);
+}
+
+// ── SAVE EDIT — delete old rows, append new rows ──
+async function saveEdit() {
+  const { sheetName, originalRows } = _editingGroup;
+  const action = _entriesAction;
+  const date = document.getElementById('ed-date')?.value || originalRows[0][0];
+  const newImage = getFile('ed-image');
+
+  showLoader('Saving changes…');
+  try {
+    // Resolve image URL — use new upload or keep existing
+    let imageUrl = originalRows[0][action==='Inbound'?4 : action==='Outbound'?5 : 4];
+    if (newImage) {
+      showLoader('Uploading new image…');
+      const folder = action==='Inbound' ? CONFIG.DRIVE_INBOUND_FOLDER
+                   : action==='Outbound' ? CONFIG.DRIVE_OUTBOUND_FOLDER
+                   : CONFIG.DRIVE_RETURNS_FOLDER;
+      imageUrl = await uploadToDrive(newImage, sheetName+'_edit_'+Date.now(), folder);
+    }
+
+    // Build new rows from edit form
+    let newRows = [];
+    if (action === 'Inbound') {
+      const tn    = document.getElementById('ed-tn').value.trim();
+      const boxes = document.getElementById('ed-boxes').value.trim();
+      if (!tn || !boxes) { showToast('Fill all required fields', true); return; }
+      const fgRows = collectEditRows('ed-fg', 'inbound-fg');
+      const pmRows = collectEditRows('ed-pm', 'inbound-pm');
+      newRows = buildInboundRows(date, originalRows[0][1], tn, boxes, imageUrl, fgRows, pmRows);
+    } else if (action === 'Outbound') {
+      const channel = document.getElementById('ed-channel').value.trim();
+      const invoice = document.getElementById('ed-invoice').value.trim();
+      const boxes   = document.getElementById('ed-boxes').value.trim();
+      if (!channel || !invoice || !boxes) { showToast('Fill all required fields', true); return; }
+      const fgRows = collectEditRows('ed-fg', 'outbound-fg');
+      const pmRows = collectEditRows('ed-pm', 'outbound-pm');
+      newRows = buildOutboundRows(date, originalRows[0][1], channel, invoice, boxes, imageUrl, fgRows, pmRows);
+    } else {
+      const channel = document.getElementById('ed-channel').value.trim();
+      const credit  = document.getElementById('ed-credit').value.trim();
+      if (!channel || !credit) { showToast('Fill all required fields', true); return; }
+      const fgRows = collectEditRows('ed-fg', 'return-fg');
+      newRows = buildReturnsRows(date, originalRows[0][1], channel, credit, imageUrl, fgRows);
+    }
+
+    // Find and delete original rows in the sheet, then append new rows
+    showLoader('Updating spreadsheet…');
+    await deleteAndReplaceRows(sheetName, originalRows, newRows);
+
+    closeEditModal();
+    showToast('✅ Entry updated successfully!', false);
+    // Refresh entries view
+    await viewEntries(action);
+  } catch(e) {
+    console.error(e);
+    showToast('Update failed: ' + e.message, true);
+  } finally {
+    hideLoader();
+  }
+}
+
+// Collect rows from the edit form product sections
+function collectEditRows(prefix, type) {
+  const container = document.getElementById(prefix + '-rows');
+  if (!container) return [];
+  return Array.from(container.querySelectorAll('.product-row')).map(row => {
+    const sel = row.querySelector('select');
+    const inputs = row.querySelectorAll('input[type=text],input[type=number]');
+    if (!sel || !sel.value) return null;
+    if (type === 'inbound-fg')  return { product: sel.value, batch: inputs[0]?.value||'', receivedQty: inputs[1]?.value||'', usableQty: inputs[2]?.value||'' };
+    if (type === 'inbound-pm')  return { product: sel.value, receivedQty: inputs[0]?.value||'', usableQty: inputs[1]?.value||'' };
+    if (type === 'outbound-fg') return { product: sel.value, batch: inputs[0]?.value||'', sentQty: inputs[1]?.value||'' };
+    if (type === 'outbound-pm') return { product: sel.value, sentQty: inputs[0]?.value||'' };
+    if (type === 'return-fg')   return { product: sel.value, batch: inputs[0]?.value||'', returnedQty: inputs[1]?.value||'', usableQty: inputs[2]?.value||'' };
+    return null;
+  }).filter(Boolean);
+}
+
+// Delete original rows and append updated rows using Sheets batchUpdate
+async function deleteAndReplaceRows(sheetName, originalRows, newRows) {
+  // 1. Get sheet metadata to find sheetId and exact row indices
+  const metaResp = await fetch(
+    `https://sheets.googleapis.com/v4/spreadsheets/${CONFIG.SHEET_ID}?fields=sheets.properties`,
+    { headers: { Authorization: 'Bearer ' + state.accessToken } }
+  );
+  const meta = await metaResp.json();
+  const sheetMeta = meta.sheets.find(s => s.properties.title === sheetName);
+  if (!sheetMeta) throw new Error('Sheet not found: ' + sheetName);
+  const sheetId = sheetMeta.properties.sheetId;
+
+  // 2. Fetch all current rows to find exact 1-based row indices
+  const allRows = await fetchSheetValues(CONFIG.SHEET_ID, sheetName);
+  // Find indices of rows matching originalRows (by content comparison)
+  const rowIndicesToDelete = [];
+  originalRows.forEach(orig => {
+    const origStr = JSON.stringify(orig);
+    allRows.forEach((row, idx) => {
+      if (idx === 0) return; // skip header
+      // Match by first 5 cols (date+email+ref) to be safe
+      if (row[0]===orig[0] && row[1]===orig[1] && row[2]===orig[2] && row[3]===orig[3]) {
+        rowIndicesToDelete.push(idx); // 0-based
+      }
+    });
+  });
+
+  // Remove duplicates and sort descending (delete from bottom up to preserve indices)
+  const uniqueIndices = [...new Set(rowIndicesToDelete)].sort((a,b) => b-a);
+
+  // 3. Delete rows (in descending order)
+  if (uniqueIndices.length > 0) {
+    const deleteRequests = uniqueIndices.map(idx => ({
+      deleteDimension: {
+        range: { sheetId, dimension: 'ROWS', startIndex: idx, endIndex: idx + 1 }
+      }
+    }));
+    await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${CONFIG.SHEET_ID}:batchUpdate`, {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + state.accessToken, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ requests: deleteRequests })
+    });
+  }
+
+  // 4. Append new rows
+  await appendToSheet(sheetName, newRows);
+}
+
+// ═══════════════════════════════════════════════════════
+// IMAGE PICKER
+// ═══════════════════════════════════════════════════════
+let _activeFileId = null;
+function openPicker(id) { _activeFileId = id; document.getElementById('picker-sheet').classList.add('show'); }
+function closePicker() { document.getElementById('picker-sheet').classList.remove('show'); }
+function pickerChoose(source) {
+  closePicker();
+  const inputId = source === 'camera' ? '__camera-input' : '__gallery-input';
+  const old = document.getElementById(inputId);
+  const inp = old.cloneNode(true); old.parentNode.replaceChild(inp, old);
+  inp.onchange = () => {
+    const file = inp.files[0]; if (!file) return;
+    const r = new FileReader();
+    r.onload = e => {
+      FILE_CACHE[_activeFileId] = { dataUrl: e.target.result, name: file.name, type: file.type || 'image/jpeg' };
+      const lbl = document.getElementById(_activeFileId + '-label');
+      const trg = document.getElementById(_activeFileId + '-trigger');
+      if (lbl) lbl.textContent = '✅ ' + file.name;
+      if (trg) trg.classList.add('chosen');
+    };
+    r.onerror = () => showToast('Could not read file. Try again.', true);
+    r.readAsDataURL(file); inp.value = '';
+  };
+  inp.click();
+}
+
+// ═══════════════════════════════════════════════════════
+// APP STARTUP
+// ═══════════════════════════════════════════════════════
+(async function initApp() {
+  // Check if returning from Google OAuth redirect
+  const redirectToken = handleOAuthRedirect();
+  if (redirectToken) {
+    await fetchUserInfo(redirectToken);
+    return;
+  }
+  // Check for saved 30-day session
+  const savedUser = loadSession();
+  if (savedUser) {
+    showLoader('Resuming session…');
+    const freshToken = await silentTokenRefresh(savedUser);
+    if (freshToken) {
+      state.user        = savedUser;
+      state.accessToken = freshToken;
+      renderUserBadge();
+      await fetchProductLists();
+      renderLocationList();
+      hideLoader();
+      showScreen('locations');
+    } else {
+      hideLoader();
+      clearSession();
+      showScreen('login');
+    }
+    return;
+  }
+  // No session — show login
+  showScreen('login');
+})();
+</script>
+</body>
+</html>
